@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#152d27">
+<meta name="description" content="Runway helps students plan a cash budget between stipends, simulate purchases and keep a small safety buffer.">
+<title>Runway — Make your money last</title>
+<style>
+:root{--paper:#f3f3ec;--card:#fffefa;--ink:#172f28;--muted:#6e7d72;--line:#dce3d8;--green:#27634f;--lime:#bbeb79;--soft:#e7f1e7;--orange:#a85d2e;--shadow:0 12px 42px #163a2912;--radius:23px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #76b34e;outline-offset:3px}a{color:inherit}header{background:var(--ink);color:#fffefa}.head,main{width:min(1130px,calc(100% - 40px));margin:auto}.head{padding:21px 0;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px;letter-spacing:-1px}.logo{height:35px;width:35px;border-radius:11px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:26px;line-height:1}.head .context{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#afcabc}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;color:var(--green);margin:0 0 8px}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:35px 0 24px}.intro h1{font-size:clamp(33px,5.3vw,57px);letter-spacing:-.065em;line-height:1.04;margin:0 0 12px;font-weight:800}.intro p:not(.eyebrow){margin:0;color:var(--muted);max-width:570px}.button{border:0;border-radius:12px;padding:11px 17px;font-size:13px;font-weight:800;color:var(--ink);background:var(--lime);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}.button.secondary{background:var(--card);border:1px solid var(--line)}.button.dark{background:var(--ink);color:white}.button.small{padding:8px 12px;font-size:12px}.button:hover{filter:brightness(.96)}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;min-width:0}.hero{background:var(--ink);color:#f8faef;border:0;position:relative;overflow:hidden;min-height:308px}.hero:before{content:"";position:absolute;width:270px;height:270px;border:1px solid #bedf9c25;border-radius:50%;top:-143px;right:-62px;box-shadow:0 0 0 30px #d0f5a108,0 0 0 65px #d0f5a107;pointer-events:none}.hero .eyebrow{color:#b9d4be}.hero h2{font-size:52px;line-height:1.03;letter-spacing:-.06em;margin:15px 0 5px}.hero h2 span{font-size:17px;font-weight:normal;color:#b3c9b7;letter-spacing:0}.hero .sub{color:#b9cebe;font-size:13px}.hero-stats{display:flex;gap:10px;margin:25px 0 20px}.hero-stats > div{flex:1;min-width:0;background:#ffffff0c;border:1px solid #ffffff13;border-radius:14px;padding:13px}.hero-stats small,.bar-label{display:block;font-size:11px;letter-spacing:.04em;color:#c5d1c4}.hero-stats strong{font-size:20px;line-height:1.1;display:block;margin-top:8px;letter-spacing:-.04em}.status{display:inline-flex;align-items:center;font-size:11px;font-weight:bold;letter-spacing:.04em;background:#bbed7620;border:1px solid #bbeb7950;color:var(--lime);padding:6px 10px;border-radius:20px}.status.warn{background:#f9cfb218;color:#ffd1aa;border-color:#c9895d}.bar{height:12px;background:#ffffff1c;border-radius:18px;overflow:hidden;margin:8px 0 6px;display:flex}.bar .spent{background:#92ad98;transition:width .2s}.bar .available{background:var(--lime);transition:width .2s}.bar .reserve{background:#dcc38d;transition:width .2s}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#c5d1c4}.dot{display:inline-block;border-radius:50%;width:8px;height:8px;margin-right:5px}.card h2{font-size:22px;letter-spacing:-.035em;line-height:1.2;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}.divider{height:1px;background:var(--line);margin:18px 0}.split{display:flex;align-items:center;justify-content:space-between;gap:10px}.scenario{min-height:308px}.scenario .amount{display:flex;align-items:center;gap:10px;margin:18px 0 13px}.amount input{width:100%;min-width:0;font-size:24px;letter-spacing:-.03em;font-weight:bold;padding:13px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:#f9faf4}.amount span{font-size:20px;font-weight:bold;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);border-radius:20px;padding:6px 10px;font-size:12px;font-weight:700;background:var(--card);color:var(--green)}.chip:hover,.chip.active{background:var(--soft);border-color:var(--green)}.prediction{background:var(--soft);border-radius:14px;padding:13px 15px;margin-top:18px}.prediction.danger{background:#fcebe0;color:#794421}.prediction strong{font-size:16px;display:block}.prediction small{font-size:12px;display:block;margin-top:4px}.after{font-size:12px;color:var(--muted);margin-top:11px}.timeline{margin-top:0}.chart{height:180px;margin-top:16px;width:100%;display:block}.chart text{font-family:Arial,Helvetica,sans-serif;font-size:11px;fill:var(--muted)}.timeline .legend{color:var(--muted);margin-top:7px}.log{margin-top:0}.expense-form{display:grid;grid-template-columns:1fr 80px;gap:8px}.expense-form input,.expense-form select,.form-field input{border:1px solid var(--line);background:#f9faf4;border-radius:10px;padding:11px;color:var(--ink);min-width:0;width:100%}.expense-form select{grid-column:1/2}.expense-form .button{grid-column:2/3}.expense-list{margin:0;padding:0;list-style:none}.expense-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:9px 0;border-bottom:1px solid var(--line)}.icon{width:33px;height:33px;border-radius:11px;display:grid;place-items:center;background:var(--soft);font-size:17px;flex-shrink:0}.expense-row .info{flex:1;min-width:0}.expense-row .name{font-weight:700;overflow-wrap:anywhere;font-size:13px}.expense-row .detail{color:var(--muted);font-size:11px}.expense-row strong{font-size:14px;white-space:nowrap}.remove{border:0;background:transparent;font-size:19px;color:#6e7d72;padding:4px 5px;line-height:1}.empty{border:1px dashed var(--line);border-radius:12px;padding:15px;color:var(--muted);font-size:13px}.note{background:#e7ebe2;color:#587060;border-radius:16px;padding:15px;margin:18px 0 25px;display:flex;align-items:start;gap:10px;font-size:12px}.note b{color:var(--ink)}footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:0 0 25px;color:var(--muted);font-size:11px}.footer-btn{background:transparent;color:var(--green);border:0;text-decoration:underline;font-size:11px;padding:5px}.dialog{width:min(480px,calc(100% - 28px));border:0;border-radius:23px;padding:24px;color:var(--ink);background:var(--card);box-shadow:0 20px 80px #142d2770}.dialog::backdrop{background:#102b22b0}.dialog h2{font-size:28px;letter-spacing:-.04em;margin:0 0 5px}.form-field{display:block;margin:16px 0}.form-field span{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}.form-field small{font-size:11px;color:var(--muted);display:block;margin-top:4px}.dialog-actions{display:flex;justify-content:end;gap:8px;margin-top:20px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);font-size:13px;z-index:5;max-width:calc(100% - 24px);display:none}.toast.show{display:block}
+@media(max-width:760px){.head,main{width:calc(100% - 28px)}.head{padding:16px 0}.head .context{font-size:10px}.intro{margin:26px 0 19px;align-items:start;flex-direction:column}.intro h1{font-size:42px}.grid{grid-template-columns:1fr;gap:13px}.card{padding:20px}.hero{min-height:unset}.hero h2{font-size:44px}.hero-stats{gap:7px}.hero-stats > div{padding:10px}.hero-stats strong{font-size:17px}.status{font-size:10px}.scenario{min-height:unset}footer{align-items:start}.note{margin:13px 0 20px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><span class="logo" aria-hidden="true">↗</span> Runway<span style="font-size:12px;margin-left:-5px;color:#abc6b0">.</span></div><div class="context">Student money lab</div></div></header>
+<main>
+<section class="intro"><div><p class="eyebrow">Know your number.</p><h1>Make your money<br>last the month.</h1><p>A tiny budgeting lab for campus life. Plan until your next stipend, protect a safety buffer, and test a purchase before you spend.</p></div><button class="button secondary" id="edit">⚙ &nbsp; Edit my budget</button></section>
+<section class="grid" aria-label="Money plan">
+<article class="card hero"><div class="split"><p class="eyebrow">Your daily safe-to-spend</p><span id="health" class="status"></span></div><h2><span id="perDay" style="font-size:inherit;color:inherit;font-weight:inherit;letter-spacing:inherit">₹0</span> <span>/ day</span></h2><p class="sub" id="heroHint">Set your next top-up to get started.</p>
+<div class="hero-stats"><div><small>Cash left</small><strong id="cash">₹0</strong></div><div><small>Days to top-up</small><strong id="days">0</strong></div><div><small>Protected buffer</small><strong id="buffer">₹0</strong></div></div>
+<div class="bar-label">YOUR MONEY MAP</div><div class="bar" role="img" id="budgetBar"><div class="spent" id="spentBar"></div><div class="available" id="availableBar"></div><div class="reserve" id="reserveBar"></div></div>
+<div class="legend"><span><i class="dot" style="background:#92ad98"></i>Spent <b id="spentLabel"></b></span><span><i class="dot" style="background:var(--lime)"></i>Free to spend</span><span><i class="dot" style="background:#dcc38d"></i>Buffer</span></div></article>
+<article class="card scenario"><p class="eyebrow">The 10-second decision</p><h2>Can I afford it?</h2><div class="muted">Preview a one-off purchase. Nothing gets logged until you choose to add it.</div><label class="amount"><span>₹</span><input type="number" id="scenarioAmount" min="0" max="1000000" step=".01" value="60" aria-label="Proposed purchase amount"></label>
+<div class="chips" aria-label="Example purchases"><button class="chip" data-cost="20">₹20 chai</button><button class="chip active" data-cost="60">₹60 snacks</button><button class="chip" data-cost="150">₹150 ride</button><button class="chip" data-cost="300">₹300 outing</button></div>
+<div id="prediction" class="prediction" role="status"><strong id="scenarioTitle"></strong><small id="scenarioDetail"></small></div><div class="split after"><span id="newDaily"></span><button class="button small dark" id="logScenario">Log this spend</button></div></article>
+<article class="card timeline"><p class="eyebrow">See what happens next</p><h2>Cash runway</h2><div class="muted" id="chartHint">Projected balance if you spread spending evenly.</div><svg id="chart" class="chart" viewBox="0 0 400 180" role="img" aria-label="Projected remaining cash and emergency buffer"></svg><div class="legend"><span><i class="dot" style="background:var(--green)"></i>Existing plan</span><span><i class="dot" style="background:#a85d2e"></i>After test purchase</span><span><i class="dot" style="background:#ba9b60"></i>Buffer</span></div></article>
+<article class="card log"><p class="eyebrow">Little spends add up</p><div class="split"><h2>Spending log</h2><span class="muted" id="entryCount">0 entries</span></div><form class="expense-form" id="expenseForm"><input id="expenseName" aria-label="Expense description" placeholder="Lunch, printouts…" maxlength="60" required><input id="expenseAmount" type="number" min=".01" max="1000000" step=".01" aria-label="Expense amount" placeholder="₹" required><select id="expenseCategory" aria-label="Expense category"><option>Food</option><option>Transport</option><option>Study</option><option>Social</option><option>Other</option></select><button class="button" type="submit">＋ Add</button></form><div class="divider"></div><ul class="expense-list" id="expenses"></ul></article>
+</section>
+<div class="note"><span aria-hidden="true" style="font-size:19px">◎</span><div><b>Protect the buffer first.</b> It is money you intend to leave untouched until your next top-up. Your budget and spending stay on this browser, not on a server. The sample data is fictional.</div></div>
+<footer><span>RUNWAY · A student-focused budgeting prototype · AI-assisted build</span><button class="footer-btn" id="reset">Reset example</button></footer>
+</main>
+<dialog class="dialog" id="budgetDialog"><form id="budgetForm"><p class="eyebrow">Make it yours</p><h2>Edit your budget</h2><p class="muted">Set starting cash for this plan. Logged expenses subtract from that amount.</p><label class="form-field"><span>Starting cash (₹)</span><input id="starting" type="number" min="0" max="1000000" step=".01" required><small>Total cash available before expenses in this log.</small></label><label class="form-field"><span>Safety buffer (₹)</span><input id="reserve" type="number" min="0" max="1000000" step=".01" required><small>Money reserved for unexpected needs.</small></label><label class="form-field"><span>Next top-up date</span><input id="topup" type="date" required></label><div class="dialog-actions"><button type="button" class="button secondary" id="cancelEdit">Cancel</button><button class="button dark" type="submit">Save plan</button></div></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="runway.student.v1";
+const currency=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2});
+const money=n=>currency.format(Math.abs(n)<.005?0:n).replace(/\.00$/,"");
+const cents=n=>Math.round(Number(n)*100)/100;
+const clamp=(n,min,max)=>Math.min(Math.max(n,min),max);
+const localDate=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+const dateOffset=days=>{const d=new Date();d.setDate(d.getDate()+days);return localDate(d)};
+function daysUntil(date, today=localDate()){
+ const parts=s=>s.split("-").map(Number), [y,m,d]=parts(date),[ty,tm,td]=parts(today);
+ const delta=(Date.UTC(y,m-1,d)-Date.UTC(ty,tm-1,td))/86400000;
+ return Number.isFinite(delta)?Math.max(0,Math.ceil(delta)):0;
+}
+const demo=()=>({starting:1200,reserve:200,topup:dateOffset(12),expenses:[{id:"demo1",name:"Printouts",amount:30,category:"Study",date:localDate()},{id:"demo2",name:"Tea with friends",amount:25,category:"Food",date:localDate()}]});
+function validate(data){
+ if(!data||typeof data!=="object"||!Number.isFinite(data.starting)||data.starting<0||!Number.isFinite(data.reserve)||data.reserve<0||!/^\d{4}-\d{2}-\d{2}$/.test(data.topup)||!Array.isArray(data.expenses))return null;
+ return {starting:data.starting,reserve:data.reserve,topup:data.topup,expenses:data.expenses.filter(e=>e&&typeof e.id==="string"&&typeof e.name==="string"&&Number.isFinite(e.amount)&&e.amount>0&&typeof e.category==="string"&&typeof e.date==="string")};
+}
+function load(){
+ try{const raw=localStorage.getItem(KEY);return (raw&&validate(JSON.parse(raw)))||demo()}catch{return demo()}
+}
+let state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{say("Browser storage is unavailable. Changes will last only for this visit.")}}
+function totals(s=state,today=localDate()){
+ const spent=cents(s.expenses.reduce((sum,e)=>sum+e.amount,0)), cash=cents(s.starting-spent), days=daysUntil(s.topup,today), capacity=cents(cash-s.reserve);
+ return {spent,cash,days,capacity,available:Math.max(0,capacity),daily:Math.max(0,capacity)/Math.max(1,days)};
+}
+function forecast(s, purchase, today=localDate()){
+ const t=totals(s,today),cost=cents(Math.max(0,purchase)),remaining=cents(t.cash-cost),surplus=cents(remaining-s.reserve);
+ return {...t,cost,remaining,surplus,newDaily:Math.max(0,surplus)/Math.max(1,t.days),safe:surplus>=0};
+}
+const icons={Food:"◉",Transport:"↗",Study:"✎",Social:"✦",Other:"·"};
+const svgNS="http://www.w3.org/2000/svg";
+function node(tag,attrs={},content=""){let n=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(content)n.textContent=content;return n}
+function renderChart(t,f){
+ const chart=$("chart");chart.replaceChildren();const left=49, right=378, top=15,bottom=148;
+ const ceiling=Math.max(t.cash,t.cash+Math.abs(t.capacity)*.1,state.reserve,1);
+ const floor=Math.min(0,t.cash,f.remaining);
+ const y=n=>bottom-(n-floor)/(ceiling-floor)*(bottom-top);
+ for(let i=0;i<=3;i++){const v=floor+(ceiling-floor)*i/3,p=y(v);chart.append(node("line",{x1:left,y1:p,x2:right,y2:p,stroke:"#dce3d8","stroke-dasharray":"3 4"}));chart.append(node("text",{x:43,y:p+3,"text-anchor":"end"},money(Math.round(v))))}
+ const xEnd=t.days===0?left+3:right, startY=y(t.cash), endY=y(Math.min(t.cash,state.reserve));
+ chart.append(node("path",{d:["M",left,startY,"L",xEnd,endY,"L",xEnd,bottom,"L",left,bottom,"Z"].join(" "),fill:"#e7f1e7"}));
+ const resY=y(state.reserve);chart.append(node("line",{x1:left,x2:right,y1:resY,y2:resY,stroke:"#ba9b60","stroke-width":2,"stroke-dasharray":"6 4"}));
+ chart.append(node("path",{d:"M "+left+" "+startY+" L "+xEnd+" "+endY,stroke:"#27634f",fill:"none","stroke-width":3,"stroke-linecap":"round"}));
+ const fEnd=y(Math.min(f.remaining,state.reserve));chart.append(node("path",{d:"M "+left+" "+y(f.remaining)+" L "+xEnd+" "+fEnd,stroke:"#a85d2e",fill:"none","stroke-width":2,"stroke-dasharray":"5 4","stroke-linecap":"round"}));
+ chart.append(node("circle",{cx:left,cy:startY,r:4,fill:"#27634f"}));
+ chart.append(node("text",{x:left,y:170},"Today"));chart.append(node("text",{x:right,y:170,"text-anchor":"end"},t.days===0?"Top-up due":("Day "+t.days)));
+}
+function render(){
+ const t=totals(),f=forecast(state,Number($("scenarioAmount").value)||0);
+ $("perDay").textContent=money(Math.floor(t.daily));$("cash").textContent=money(t.cash);$("days").textContent=t.days;$("buffer").textContent=money(state.reserve);
+ const health=$("health");health.classList.toggle("warn",t.capacity<0||t.days===0);health.textContent=t.capacity<0?"Buffer at risk":t.days===0?"Top-up due":"Buffer protected";
+ $("heroHint").textContent=t.days===0?"Top-up date has arrived. Review your plan.":t.capacity<0?"Expenses or the safety buffer exceed your remaining cash.":"Stay within this amount to preserve your safety buffer until top-up.";
+ const max=Math.max(state.starting,t.spent+Math.max(t.cash,0),1);
+ $("spentBar").style.width=clamp(t.spent/max*100,0,100)+"%";
+ $("availableBar").style.width=clamp(t.available/max*100,0,100)+"%";
+ $("reserveBar").style.width=clamp(Math.min(Math.max(t.cash,0),state.reserve)/max*100,0,100)+"%";
+ $("spentLabel").textContent=money(t.spent);
+ $("budgetBar").setAttribute("aria-label",money(t.spent)+" spent, "+money(t.available)+" free to spend, "+money(Math.min(Math.max(t.cash,0),state.reserve))+" reserved");
+ $("prediction").classList.toggle("danger",!f.safe);
+ $("scenarioTitle").textContent=f.safe?"✓ Within your plan":"⚠ This breaks your buffer";
+ $("scenarioDetail").textContent=f.safe?"You would have "+money(f.remaining)+" cash and keep your "+money(state.reserve)+" reserve.":"You would be "+money(Math.abs(f.surplus))+" short of your protected buffer.";
+ $("newDaily").textContent="New allowance: "+money(Math.floor(f.newDaily))+"/day";
+ $("logScenario").disabled=f.cost<=0;$("logScenario").style.opacity=f.cost<=0?.6:1;
+ document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",Number(c.dataset.cost)===f.cost));
+ renderChart(t,f);
+ $("entryCount").textContent=state.expenses.length+" "+(state.expenses.length===1?"entry":"entries");
+ const list=$("expenses");list.replaceChildren();
+ if(state.expenses.length===0){const e=document.createElement("li");e.className="empty";e.textContent="No expenses yet. Add your first spend.";list.append(e)}
+ for(const e of [...state.expenses].reverse()){
+  const li=document.createElement("li");li.className="expense-row";
+  const icon=document.createElement("span");icon.className="icon";icon.setAttribute("aria-hidden","true");icon.textContent=icons[e.category]||"·";
+  const info=document.createElement("div");info.className="info";const name=document.createElement("div");name.className="name";name.textContent=e.name;const detail=document.createElement("div");detail.className="detail";detail.textContent=e.category+" · "+e.date;info.append(name,detail);
+  const amount=document.createElement("strong");amount.textContent=money(e.amount);const del=document.createElement("button");del.className="remove";del.textContent="×";del.setAttribute("aria-label","Remove "+e.name);del.addEventListener("click",()=>{state.expenses=state.expenses.filter(x=>x.id!==e.id);save();render();say("Expense removed.")});
+  li.append(icon,info,amount,del);list.append(li);
+ }
+}
+let toastTimer;
+function say(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2600)}
+function addExpense(name,amount,category){
+ if(!name.trim()||!Number.isFinite(amount)||amount<=0||amount>1000000)return false;
+ state.expenses.push({id:(globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random()),name:name.trim(),amount:cents(amount),category,date:localDate()});save();render();say("Spend logged.");return true;
+}
+$("scenarioAmount").addEventListener("input",render);document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{$("scenarioAmount").value=c.dataset.cost;render()}));
+$("logScenario").addEventListener("click",()=>{const cost=Number($("scenarioAmount").value);if(!Number.isFinite(cost)||cost<=0)return;$("expenseName").value="Test purchase";$("expenseAmount").value=cost;$("expenseName").focus();say("Name the purchase, then add it to your log.")});
+$("expenseForm").addEventListener("submit",event=>{event.preventDefault();if(addExpense($("expenseName").value,Number($("expenseAmount").value),$("expenseCategory").value)){$("expenseName").value="";$("expenseAmount").value=""}});
+$("edit").addEventListener("click",()=>{$("starting").value=state.starting;$("reserve").value=state.reserve;$("topup").value=state.topup;$("budgetDialog").showModal()});
+$("cancelEdit").addEventListener("click",()=>$("budgetDialog").close());
+$("budgetForm").addEventListener("submit",event=>{event.preventDefault();state.starting=cents($("starting").value);state.reserve=cents($("reserve").value);state.topup=$("topup").value;save();$("budgetDialog").close();render();say("Budget updated.")});
+$("reset").addEventListener("click",()=>{if(confirm("Replace your current budget and log with fictional sample data?")){state=demo();save();render();say("Example restored.")}});
+render();
+</script>
+</body>
+</html>
