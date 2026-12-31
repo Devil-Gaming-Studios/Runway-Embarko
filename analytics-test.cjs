@@ -31,3 +31,22 @@ assert.equal(forecast(s,1500,'2026-12-31').safe,false);
 const old=validate({starting:1200,reserve:200,topup:'2027-01-12',expenses:[e('2026-12-31',55)]});
 assert.equal(old.incomes.length,0);assert.equal(totals(old,'2026-12-31').cash,1145);
 console.log('PASS: 22 assertions for calendar boundaries, leap dates, periods, net cash flow, ranks, forecast, migration');
+const planner=script.slice(script.indexOf('function trailingCash('),script.indexOf('function plannerCard('));
+vm.runInContext(planner+';globalThis.ip=investmentPlan',c);
+const p={needs:1000,monthly:500,months:3,debt:'no',stable:'yes',horizon:'5',liquid:'no',risk:'high',complete:true,history:true};
+const profileState={starting:10000,reserve:200,topup:'2027-01-12',expenses:[e('2026-09-05',100),e('2026-10-05',100),e('2026-11-05',200),e('2026-12-05',100)],incomes:[e('2026-09-02',1000),e('2026-10-02',1000),e('2026-11-02',1000),e('2026-12-01',1000)]};
+const plan=(state,profile,date='2026-12-30')=>c.ip(state,profile,date);
+let a=plan(profileState,p);
+assert.equal(a.required,2500);assert.equal(a.spare,11000);assert.equal(a.recurring,800);assert.equal(a.net,900);
+assert.equal(a.options.includes('fd'),true);assert.equal(a.options.includes('rd'),true);assert.equal(a.options.includes('equity'),true);
+for(const patch of [{debt:'yes'},{debt:''},{complete:false},{liquid:'yes'},{stable:'no'},{needs:20000}]){
+ assert.equal(plan(profileState,{...p,...patch}).options.join(','),'savings')
+}
+assert.equal(plan(profileState,{...p,risk:'low'}).options.includes('equity'),false);
+assert.equal(plan(profileState,{...p,horizon:'0'}).options.includes('equity'),false);
+assert.equal(plan(profileState,{...p,history:false}).recurring,null);
+assert.equal(plan(profileState,{...p,history:false}).options.includes('rd'),false);
+assert.equal(plan({...profileState,reserve:3000},p).required,4000);
+assert.equal(plan({...profileState,topup:'2026-12-29'},p).options.join(','),'savings');
+assert.equal(plan({...profileState,incomes:[]},p).options.join(','),'savings');
+console.log('PASS: 20 more assertions for personalised investment limits, recent cash flow, protected emergency funds, debt, history and horizon');

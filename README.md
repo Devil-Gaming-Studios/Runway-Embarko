@@ -29,3 +29,11 @@ Made with AI assistance at the entrant's request. The sample data is fictional. 
 
 ## Verification
 Run `node analytics-test.cjs` for pure date and ledger tests. Browser smoke checks should cover initial sample values, income and expense entry, period switching, reload and removal.
+
+## Investment planner and separate pages (v3)
+- Four navigable screens (Dashboard, Transactions, Analytics, Investment) with hash-based routing, browser history, and persistent data.
+- User enters remaining essential obligations, monthly essentials, emergency target, debt, income reliability, goal horizon, liquidity preference and loss tolerance.
+- Estimated spare cash = current recorded cash minus outstanding essentials minus the larger of existing budget buffer and emergency target. Display only after a complete profile; incomplete records, debt, low cash, overdue top-up or unreliable cash flow suppress lock-in and market options.
+- Lower-risk accessible savings and time-matched insured bank deposits are conditional educational options. Recurring deposits require three complete prior months of non-negative recorded cash flow; broad equity index fund education appears only for a flexible 5+ year horizon and explicit high loss tolerance with reliable cash flow. It is not a safe investment, and the app never selects products, rates or allocations.
+- All guidance is computed locally; no account, bank connection, or external transaction transfer. Sources: DICGC and SEBI Investor.
+- Run `node analytics-test.cjs`: 42 calculation assertions, plus browser smoke tests for input, calendar switching and isolated page navigation.
